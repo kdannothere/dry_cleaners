@@ -12,7 +12,7 @@ export default function FullLayout() {
   };
 
   const LangButton = (langKey: string, langName: string) => (
-    <li>
+    <li key={langKey}>
       <button
         onClick={() => changeLanguage(langKey)}
         className='block w-fit px-4 py-2 text-left text-gray-800 hover:bg-gray-100'
@@ -91,7 +91,7 @@ export default function FullLayout() {
 
       <footer className='bg-white mt-auto'>
         <div className='container mx-auto px-4 py-6 text-center text-gray-600'>
-          <p>{t("copyright")}</p>
+          <p>{t("footer_copyright")}</p>
         </div>
       </footer>
     </div>
