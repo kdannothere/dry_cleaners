@@ -9,6 +9,7 @@ export default function FullLayout() {
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
     setLangDropdownOpen(false);
+    window.location.href = `/${lng}`;
   };
 
   const LangButton = (langKey: string, langName: string) => (
@@ -24,7 +25,7 @@ export default function FullLayout() {
 
   return (
     <div className='bg-gray-100 min-h-screen flex flex-col'>
-      <header className='bg-white shadow-md'>
+      <header className='bg-white shadow-md z-50'>
         <div className='container mx-auto px-4 py-6 flex items-center justify-between'>
           <div className='flex items-center space-x-4'>
             <img className='h-12 w-12' src='/favicon.png' alt='Magic Tools Logo' />
@@ -38,13 +39,13 @@ export default function FullLayout() {
                 href='#about'
                 className='rounded-lg bg-blue-500 px-4 py-2 m-2 text-white transition-colors hover:bg-blue-600'
               >
-                {t("about_us")}
+                {t("nav_about_us")}
               </a>
               <a
                 href='#about'
                 className='rounded-lg bg-blue-500 px-4 py-2 m-2 text-white transition-colors hover:bg-blue-600'
               >
-                {t("contact_us")}
+                {t("label_contact")}
               </a>
             </div>
             <div className='relative m-2'>
@@ -85,8 +86,11 @@ export default function FullLayout() {
         </div>
       </header>
 
-      <main className='grow'>
-        <Outlet />
+      <main className='relative'>
+        <img src='/bg.svg' className='bg-center w-full h-full absolute' alt='background image' />
+        <div className='transform-3d'>
+          <Outlet />
+        </div>
       </main>
 
       <footer className='bg-white mt-auto'>
