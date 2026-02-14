@@ -42,7 +42,7 @@ export default function FullLayout() {
                 {t("nav_about_us")}
               </a>
               <a
-                href='#about'
+                href='#contacts'
                 className='rounded-lg bg-blue-500 px-4 py-2 m-2 text-white transition-colors hover:bg-blue-600'
               >
                 {t("label_contact")}
