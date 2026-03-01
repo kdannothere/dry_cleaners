@@ -33,7 +33,7 @@ const router = createBrowserRouter([
       // 1. Redirect Root to Default Language (e.g., English)
       {
         path: "/",
-        element: <Navigate to='/en' replace />,
+        element: <Navigate to='/ua' replace />,
       },
 
       // 2. Language Dynamic Route

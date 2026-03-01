@@ -1,68 +1,69 @@
 import * as fs from "fs";
 import * as path from "path";
 
-/**
- * Creates or updates the sitemap.xml file in the /public directory.
- * This function can be used as part of a build process.
- * It generates language-specific URLs for the homepage based on the provided websiteUrl.
- *
- * @param websiteUrl The full base URL for the website (e.g., "https://www.example.com").
- */
 export function createOrUpdateSitemap(websiteUrl: string): void {
-  // A hardcoded list of supported languages.
-  // 'en' is treated as the default language.
-  const languages = ["en", "es", "ru", "ua"];
+  // 'ua' is the primary language for the root URL
+  const languages = ["ua", "en", "es", "ru"];
+  const defaultLang = "ua";
 
-  // Clean the base URL to ensure there's no trailing slash.
   const baseUrl = websiteUrl.endsWith("/") ? websiteUrl.slice(0, -1) : websiteUrl;
 
-  // Generate a <url> block for each language.
   const urlDeclarations = languages
-    .map((lang) => {
-      // The default language ('en') is at the root URL, others are in subdirectories.
-      const locUrl = lang === "en" ? `${baseUrl}/` : `${baseUrl}/${lang}/`;
+    .map((currentLang) => {
+      // 1. Determine the URL for this specific block
+      const locUrl = currentLang === defaultLang ? `${baseUrl}/` : `${baseUrl}/${currentLang}/`;
 
-      // Create alternate links for every other language version.
-      const alternateLinks = languages.map((altLang) => {
-        const href = altLang === "en" ? `${baseUrl}/` : `${baseUrl}/${altLang}/`;
-        return `    <xhtml:link rel="alternate" hreflang="${altLang}" href="${href}" />`;
+      // 2. RE-ORDER: Ensure the current language (self-reference) is the FIRST link in the list
+      const otherLangs = languages.filter((l) => l !== currentLang);
+      const orderedLangs = [currentLang, ...otherLangs];
+
+      // 3. Generate the alternate links in the new order
+      const alternateLinks = orderedLangs.map((altLang) => {
+        const href = altLang === defaultLang ? `${baseUrl}/` : `${baseUrl}/${altLang}/`;
+        
+        // SEO FIX: 'ua' directory must use 'uk' hreflang code for Google
+        const hreflangCode = altLang === "ua" ? "uk" : altLang;
+        
+        return `    <xhtml:link rel="alternate" hreflang="${hreflangCode}" href="${href}" />`;
       });
 
-      // Add the 'x-default' link pointing to the default language URL.
+      // 4. Add x-default fallback at the end
       alternateLinks.push(
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}/" />`
       );
 
-      // Assemble the <url> block.
-      return `  <url>
-    <loc>${locUrl}</loc>
-${alternateLinks.join("\n")}
-  </url>`;
+      return `  <url>\n    <loc>${locUrl}</loc>\n${alternateLinks.join("\n")}\n  </url>`;
     })
     .join("\n");
 
-  // Assemble the final sitemap XML content.
   const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlDeclarations}
-</urlset>
-`;
+</urlset>`.trim();
 
-  // Determine the output path for sitemap.xml inside the 'public' directory.
   const sitemapPath = path.resolve(process.cwd(), "public", "sitemap.xml");
-  const publicDir = path.dirname(sitemapPath);
 
   try {
-    // Ensure the 'public' directory exists.
+    const publicDir = path.dirname(sitemapPath);
     if (!fs.existsSync(publicDir)) {
       fs.mkdirSync(publicDir, { recursive: true });
     }
-    // Write the sitemap file.
-    fs.writeFileSync(sitemapPath, sitemapContent.trim());
+
+    let existingContent = "";
+    if (fs.existsSync(sitemapPath)) {
+      existingContent = fs.readFileSync(sitemapPath, "utf-8").trim();
+    }
+
+    // Only write if something actually changed to avoid triggering build-watchers
+    if (existingContent !== sitemapContent) {
+      fs.writeFileSync(sitemapPath, sitemapContent);
+      console.log("✅ Sitemap generated with optimized self-referencing order.");
+    } else {
+      console.log("ℹ️ Sitemap is already optimized. No changes needed.");
+    }
   } catch (error) {
-    console.error("Failed to generate sitemap:", error);
-    // Exit with an error code to fail any script that called this function.
+    console.error("❌ Failed to generate sitemap:", error);
     process.exit(1);
   }
 }
