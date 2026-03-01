@@ -33,20 +33,24 @@ export default function HomePage() {
 
           <div className='grid md:grid-cols-2 gap-8'>
             <div className='bg-slate-50 border-2 border-gray-300 rounded-2xl overflow-hidden p-4'>
+              <img className='mx-auto mb-4 rounded-xs' src="/HomeAndOfficePickup.webp" alt="" />
               <h4 className='text-xl font-semibold text-gray-800 mb-2'>{t("service_pickup")}</h4>
               <p className='text-gray-700'>{t("service_pickup_details")}</p>
             </div>
             <div className='bg-slate-50 border-2 border-gray-300 rounded-2xl overflow-hidden p-4'>
+              <img className='mx-auto mb-4 rounded-xs' src="/OnSiteProfessionalCleaning.webp" alt="" />
               <h4 className='text-xl font-semibold text-gray-800 mb-2'>{t("service_on_site")}</h4>
               <p className='text-gray-700'>{t("service_on_site_details")}</p>
             </div>
             <div className='bg-slate-50 border-2 border-gray-300 rounded-2xl overflow-hidden p-4'>
+              <img className='mx-auto mb-4 rounded-xs' src="/ExpertFabricDiagnostic.webp" alt="" />
               <h4 className='text-xl font-semibold text-gray-800 mb-2'>
                 {t("feature_diagnostic")}
               </h4>
               <p className='text-gray-700'>{t("feature_diagnostic_details")}</p>
             </div>
             <div className='bg-slate-50 border-2 border-gray-300 rounded-2xl overflow-hidden p-4'>
+              <img className='mx-auto mb-4 rounded-xs' src="/SatisfactionGuaranteed.webp" alt="" />
               <h4 className='text-xl font-semibold text-gray-800 mb-2'>{t("brand_promise")}</h4>
               <p className='text-gray-700'>{t("brand_promise_details")}</p>
             </div>
