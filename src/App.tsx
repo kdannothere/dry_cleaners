@@ -25,6 +25,19 @@ const LanguageLayoutWrapper = () => {
   return <FullLayout />;
 };
 
+const RootRedirect = () => {
+  const { i18n } = useTranslation();
+  const detected = i18n.language;
+  const baseLang = detected.split("-")[0];
+  console.log(detected);
+  console.log(baseLang);
+  const supported = i18n.options.supportedLngs as string[];
+  const langToRedirect = supported.includes(baseLang)
+    ? baseLang
+    : (i18n.options.fallbackLng as string);
+  return <Navigate to={`/${langToRedirect}`} replace />;
+};
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -33,7 +46,7 @@ const router = createBrowserRouter([
       // 1. Redirect Root to Default Language (e.g., English)
       {
         path: "/",
-        element: <Navigate to='/ua' replace />,
+        element: <RootRedirect />,
       },
 
       // 2. Language Dynamic Route

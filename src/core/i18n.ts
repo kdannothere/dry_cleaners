@@ -11,8 +11,8 @@ i18n
     supportedLngs: ['en', 'ua', 'es', 'ru'],
     fallbackLng: 'ua',
     detection: {
-      order: ['path', 'cookie', 'htmlTag', 'localStorage', 'subdomain'],
-      caches: ['cookie'],
+      order: ['querystring', 'localStorage', 'navigator'],
+      caches: ['localStorage'],
     },
     backend: {
       loadPath: '/locales/{{lng}}/translation.json',
